@@ -242,7 +242,7 @@ def tema_cc0(slug):
 
 
 def modelo_gaussiana_campana():
-    """Pulso gaussiano como campana; σ manda en el brillo (19 may 09:00, 5/7)."""
+    """Pulso gaussiano como campana; sigma manda en el brillo (19 may 09:00, 5/7)."""
     audio = np.zeros(N)
     notas = [523.25, 587.33, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33]
 
@@ -270,22 +270,22 @@ def modelo_gaussiana_campana():
         freqs = np.fft.rfftfreq(len(pulso), 1 / SR)
         anchos[sigma] = float(freqs[np.argmax(espectro < espectro.max() / math.sqrt(2))])
     x = np.linspace(-3, 3, 800)
-    series = [{"xs": (x + 3) / 6, "ys": np.exp(-x ** 2 / 2), "etiqueta": "σ = 5 ms: golpe brillante"},
-              {"xs": (x + 3) / 6, "ys": np.exp(-(x / 4) ** 2 / 2), "etiqueta": "σ = 20 ms: golpe suave",
+    series = [{"xs": (x + 3) / 6, "ys": np.exp(-x ** 2 / 2), "etiqueta": "sigma = 5 ms: golpe brillante"},
+              {"xs": (x + 3) / 6, "ys": np.exp(-(x / 4) ** 2 / 2), "etiqueta": "sigma = 20 ms: golpe suave",
                "desde": 10}]
     return armar(
         "gaussiana-campana", "La gaussiana es la campana",
         "¿Qué hace brillar a una campana?", "Al final, el ancho de banda medido",
         "Simulado con Python", "curvas", {"series": series, "barrido": 2.9}, audio,
-        ("Un pulso gaussiano golpea como campana", "y = e^(−x²/2σ²)"),
-        ("σ chico: brillante. σ grande: suave", "σ = 5 ms contra 20 ms"),
+        ("Un pulso gaussiano golpea como campana", "y = e^(−x²/2sigma²)"),
+        ("sigma chico: brillante. sigma grande: suave", "sigma = 5 ms contra 20 ms"),
         "Y el brillo se mide en hercios…",
         ("Mismo tono, distinto brillo", f"ancho {fmt(anchos[0.005],0)} contra {fmt(anchos[0.020],0)} Hz"),
-        ("σ manda en el brillo, medido por FFT", f"×{fmt(anchos[0.005]/anchos[0.020],1)} más ancho con σ chico"),
-        f"σ chico = ×{fmt(anchos[0.005]/anchos[0.020],1)} brillo",
-        ["pulso = e^(−(t)²/(2σ²))", "ancho_banda ∝ 1/σ"],
+        ("sigma manda en el brillo, medido por FFT", f"×{fmt(anchos[0.005]/anchos[0.020],1)} más ancho con sigma chico"),
+        f"sigma chico = ×{fmt(anchos[0.005]/anchos[0.020],1)} brillo",
+        ["pulso = e^(−(t)²/(2sigma²))", "ancho_banda ∝ 1/sigma"],
         {"ancho_sigma5_hz": round(anchos[0.005], 1), "ancho_sigma20_hz": round(anchos[0.020], 1)},
-        [("ancho ∝1/σ", 3.2 < anchos[0.005] / anchos[0.020] < 4.8)])
+        [("ancho ∝1/sigma", 3.2 < anchos[0.005] / anchos[0.020] < 4.8)])
 
 
 construir = modelo_gaussiana_campana
