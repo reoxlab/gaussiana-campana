@@ -3,3 +3,4 @@ __pycache__/
 graphify-out/
 video/*.mp4
 video/control/
+push-*.log
